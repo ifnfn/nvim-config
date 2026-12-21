@@ -2,8 +2,7 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     opts = function(_, opts)
-      -- add tsx and treesitter
-      vim.list_extend(opts.ensure_installed, {
+      opts.ensure_installed = LazyVim.dedup(vim.list_extend(opts.ensure_installed, {
         "python",
         "cpp",
         "c",
@@ -11,12 +10,13 @@ return {
         "cmake",
         "yaml",
         "json",
-      })
+      }))
     end,
   },
 
   {
     "nvim-treesitter/nvim-treesitter-context",
+    event = "LazyFile",
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     config = function()
       require("treesitter-context").setup()
@@ -24,10 +24,17 @@ return {
   },
   {
     "ibhagwan/fzf-lua",
-    -- optional for icon support
-    dependencies = { "nvim-tree/nvim-web-devicons" },
+    keys = {
+      -- 小写键交给 FFF，保留原来的配置文件和 Git 文件搜索。
+      { "<leader>ff", false },
+      { "<leader>fc", false },
+      { "<leader>fg", false },
+      { "<leader>fC", LazyVim.pick.config_files(), desc = "Find Config File" },
+      { "<leader>fG", "<cmd>FzfLua git_files<cr>", desc = "Find Git Files" },
+    },
   },
   {
-    "neomake/neomake"
+    "hiphish/rainbow-delimiters.nvim",
+    event = "LazyFile",
   },
 }

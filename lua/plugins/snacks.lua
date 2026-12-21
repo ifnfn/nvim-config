@@ -35,7 +35,12 @@ return {
       },
     },
     -- input = { enabled = true },
-    notifier = { enabled = false },
+    notifier = {
+      enabled = true,
+      level = vim.log.levels.WARN,
+      timeout = 3000,
+      style = "compact",
+    },
     quickfile = { enabled = true },
     words = { enabled = true },
     animate = { enabled = false },

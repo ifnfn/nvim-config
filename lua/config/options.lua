@@ -52,8 +52,13 @@ opt.smartcase = false
 opt.number = true
 opt.relativenumber = true
 
--- clipboard --
-opt.clipboard:append("unnamedplus")
+-- SSH 下仅显式复制走 OSC52，普通 p 不向终端请求读取剪贴板。
+if vim.env.SSH_CONNECTION or vim.env.SSH_TTY then
+  g.clipboard = "osc52"
+  opt.clipboard = ""
+else
+  opt.clipboard = "unnamedplus"
+end
 
 -- Buffer Settings --
 -- buffer.fileenconding = "utf-8"

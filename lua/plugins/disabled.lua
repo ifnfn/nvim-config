@@ -1,5 +1,6 @@
 return {
-  -- disable trouble
+  { "folke/tokyonight.nvim", enabled = false },
+  { "catppuccin/nvim", name = "catppuccin", enabled = false },
   { "folke/trouble.nvim", enabled = false }, -- 错误提示
   { "folke/todo-comments.nvim",     enabled = false }, -- 注释
   { "windwp/nvim-ts-autotag",       enabled = false }, -- 自动补全标签

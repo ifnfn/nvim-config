@@ -9,6 +9,13 @@ return {
       },
       ---@type lspconfig.options
       servers = {
+        ["*"] = {
+          keys = {
+            -- 普通模式的 <leader>cc 留给剪贴板，保留可视模式的 CodeLens。
+            { "<leader>cc", false, mode = "n" },
+            { "<leader>cL", vim.lsp.codelens.run, desc = "Run CodeLens", has = "codeLens" },
+          },
+        },
         clangd = {},
         basedpyright = {
           settings = {

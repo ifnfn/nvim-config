@@ -11,9 +11,11 @@
 | 键 | 作用 |
 | --- | --- |
 | `<leader>ff` | FFFind 文件（fff.nvim，frecency 排序） |
-| `<leader>fg` | 实时 grep（plain/regex/fuzzy 三模式，`<S-Tab>` 切换） |
+| `<leader>fg` | 实时 grep（plain / regex / fuzzy / definition_only，`<S-Tab>` 切换） |
 | `<leader>fz` | 模糊 grep |
 | `<leader>fc` | 搜索当前光标下的单词 |
+| `<leader>fC` | 搜索 Neovim 配置文件（FzfLua） |
+| `<leader>fG` | 搜索 Git 文件（FzfLua） |
 | `\\` | 跳转列表（FzfLua jumps） |
 | `<leader>ba` | Buffer 列表（FzfLua buffers） |
 
@@ -24,30 +26,21 @@
 | `L` | 下一个 buffer |
 | `H` | 上一个 buffer |
 
-### 💻 终端（toggleterm）
+### 💻 终端（Snacks Terminal）
+
+每个目录和布局独立复用终端，切换工程不会复用上一个工程的根目录终端。
 
 | 键 | 作用 |
 | --- | --- |
 | `<leader>to` | 默认开关（横向） |
-| `<leader>tf` | 浮动终端 |
+| `<leader>tf` | 当前目录浮动终端，与 `<leader>fT` 共享会话 |
 | `<leader>th` | 横向分屏（10 行） |
 | `<leader>tv` | 纵向分屏（10 列） |
+| `<leader>ft` / `<C-/>` | 项目根目录浮动终端 |
+| `<leader>fT` | 当前目录浮动终端 |
 | `<leader><Esc>` | 终端模式 → 普通模式 |
 
 ### 🤖 AI 助手
-
-#### Claude Code（claudecode.nvim，走 IdeaLab）
-
-| 键 | 作用 |
-| --- | --- |
-| `<leader>kk` | 开/关 Claude Code 终端 |
-| `<leader>kf` | 聚焦到 Claude 窗口 |
-| `<leader>kr` | `--resume` 恢复上次会话 |
-| `<leader>kc` | `--continue` 继续最近会话 |
-| `<leader>kb` | 把当前 buffer 加进 CC 上下文 |
-| `<leader>ks` (visual) | 把选区发送给 Claude |
-| `<leader>ka` | 接受 Claude 提的 diff |
-| `<leader>kd` | 拒绝 Claude 提的 diff |
 
 #### 代码补全（minuet-ai 走 Qwen + blink.cmp 弹窗）
 
@@ -73,17 +66,19 @@
 | `R` | o/x | Treesitter Search |
 | `<C-s>` | c (命令行) | Toggle Flash 搜索 |
 
-### 🔬 LSP / 诊断（lspsaga）
+### 🔬 LSP / 诊断（原生诊断 + FzfLua）
 
 | 键 | 作用 |
 | --- | --- |
 | `<space>ld` | 行内诊断 |
 | `<space>cd` | 光标处诊断 |
-| `<space>o` | 文件 outline |
+| `<space>o` | 搜索当前文件的 LSP 符号（非侧边栏） |
 | `]d` | 下一个诊断 |
 | `[d` | 上一个诊断 |
 
-### 📋 剪贴板（osc52，远程 SSH 也能复制）
+### 📋 剪贴板
+
+本地使用系统剪贴板。SSH 下普通 `y` / `p` 使用内部寄存器，以下显式复制快捷键使用原生 OSC52，需终端支持；从本机粘贴到 SSH 请使用终端的粘贴快捷键。
 
 | 键 | 作用 |
 | --- | --- |
@@ -94,7 +89,8 @@
 
 | 键 | 作用 |
 | --- | --- |
-| `<leader>un` | 清除所有 nvim-notify 通知 |
+| `<leader>un` | 清除 Snacks 通知 |
+| `<leader>n` | Snacks 通知历史 |
 
 ### ⭐ LazyVim 常用默认键（精选）
 
@@ -111,7 +107,7 @@
 | `<leader>e` | 文件树（neo-tree，root 目录） |
 | `<leader>E` | 文件树（cwd） |
 | `<leader>fr` | 最近打开的文件 |
-| `<leader>fp` | 找插件源码 |
+| `<leader>fp` | 选择项目 |
 
 #### 搜索（`<leader>s*`）
 
@@ -122,8 +118,9 @@
 | `<leader>sb` | 当前 buffer 行搜索 |
 | `<leader>sh` | help 搜索 |
 | `<leader>sk` | 键位搜索 |
-| `<leader>sc` | 命令搜索 |
-| `<leader>sn` | 通知历史 |
+| `<leader>sc` | 搜索命令历史 |
+| `<leader>sC` | 搜索可用命令 |
+| `<leader>snh` | Noice 消息历史 |
 
 #### Buffer / 窗口（`<leader>b*` / `<leader>w*`）
 
@@ -150,7 +147,8 @@
 | `<leader>ca` | code action |
 | `<leader>cf` | 格式化 |
 | `<leader>cr` | rename |
-| `<leader>cd` | 行诊断 |
+| `<leader>cd` | 光标处诊断 |
+| `<leader>cL` | 运行 CodeLens（LSP 支持时，可视模式仍可用 `<leader>cc`） |
 | `<leader>cs` | 文档符号 |
 | `]d` / `[d` | 下/上 一个诊断 |
 
@@ -253,14 +251,13 @@ basedpyright + ruff(format/lint),装好后:
 | 文件树 | [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) |
 | 文件查找 | [fff.nvim](https://github.com/dmtrKovalenko/fff.nvim) + [fzf-lua](https://github.com/ibhagwan/fzf-lua) |
 | 跳转 | [flash.nvim](https://github.com/folke/flash.nvim) |
-| LSP | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) + [lspsaga](https://github.com/glepnir/lspsaga.nvim) |
+| LSP | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) + 原生诊断 |
 | Python LSP | basedpyright |
-| 终端 | [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim) |
+| 终端 | Snacks Terminal |
 | 补全 | [blink.cmp](https://github.com/saghen/blink.cmp) + [minuet-ai](https://github.com/milanglacier/minuet-ai.nvim) |
-| AI Agent | [claudecode.nvim](https://github.com/coder/claudecode.nvim) |
 | Git | [vim-fugitive](https://github.com/tpope/vim-fugitive) + gitsigns |
-| 剪贴板 | [nvim-osc52](https://github.com/ojroques/nvim-osc52) |
-| 通知 | [nvim-notify](https://github.com/rcarriga/nvim-notify) + [noice.nvim](https://github.com/folke/noice.nvim) |
+| 剪贴板 | 系统剪贴板 + Neovim 原生 OSC52 |
+| 通知 | Snacks Notifier + [noice.nvim](https://github.com/folke/noice.nvim) |
 
 ### 环境变量（`~/.env` 自动加载）
 
@@ -268,9 +265,6 @@ basedpyright + ruff(format/lint),装好后:
 
 | 变量 | 用途 |
 | --- | --- |
-| `ANTHROPIC_BASE_URL` | Claude Code CLI 端点（IdeaLab） |
-| `ANTHROPIC_AUTH_TOKEN` | Claude Code CLI 认证 token |
-| `ANTHROPIC_MODEL` | Claude Code 默认模型 |
 | `QWEN_API_KEY` | minuet-ai 用 Qwen 做补全 |
 | `QWEN_BASE_URL` | OpenAI 兼容端点 |
 | `QWEN_MODEL` | Qwen 模型名 |
@@ -279,9 +273,7 @@ basedpyright + ruff(format/lint),装好后:
 
 | 文件 | 状态 | 原因 |
 | --- | --- | --- |
-| `plugins/avante.lua` | `if true then return {} end` | 被 claudecode.nvim 取代 |
-| `plugins/copilot.lua` | `if true then return {} end` | 被 minuet-ai 取代 |
-| `plugins/telescope.lua` | `if true then return {} end` | LazyVim 默认 picker 改为 fzf |
+| `plugins/avante.lua` | `if true then return {} end` | 当前未启用 |
 
 ## 目录结构
 

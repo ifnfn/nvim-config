@@ -1,4 +1,4 @@
-if true then return {} end -- 已被 claudecode.nvim 取代，需要时移除此行恢复
+if true then return {} end -- 当前未启用，需要时移除此行恢复
 
 return {
   "yetone/avante.nvim",
