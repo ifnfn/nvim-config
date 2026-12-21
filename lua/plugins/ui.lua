@@ -1,30 +1,10 @@
 return {
-  -- { "navarasu/onedark.nvim" },
   { "Mofiqul/vscode.nvim" },
-  -- { "projekt0n/github-nvim-theme" },
   {
-    'nvim-lualine/lualine.nvim',
+    "nvim-lualine/lualine.nvim",
     opts = {
-      options = {
-        theme = 'nord'
-      },
-      sections = {
-        lualine_c = {
-          {
-            'filename',
-            path = 1, -- Just patch this so that I get relative paths instead name
-
-          }
-        }
-      }
-    }
+      options = { theme = "nord" },
+      sections = { lualine_c = { { "filename", path = 1 } } },
+    },
   },
-  -- { # 不要这个鬼插件了
-  --   'lukas-reineke/indent-blankline.nvim',
-  --   config = function ()
-  --     require('ibl').setup()
-  --     vim.opt.list = true
-  --     vim.opt.listchars:append("eol:↴")
-  --   end
-  -- },
 }

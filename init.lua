@@ -13,5 +13,11 @@ if vim.fn.filereadable(env_file) == 1 then
   end
 end
 
+-- 非交互式 SSH 启动时，PATH 可能缺少 fd 等工具所在的用户目录。
+if vim.env.NVIM_APPNAME == "nvim-remote" then
+  vim.env.PATH = vim.fn.expand("~/.local/bin") .. ":" .. vim.env.PATH
+end
+
 -- bootstrap lazy.nvim, LazyVim and your plugins
 require("config.lazy")
+require("config.remote_ssh")

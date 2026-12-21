@@ -1,52 +1,48 @@
 return {
   "folke/snacks.nvim",
-  priority = 1000,
-  lazy = false,
-  ---@type snacks.Config
-  opts = {
-    -- your configuration comes here
-    -- or leave it empty to use the default settings
-    -- refer to the configuration section below
-    bigfile = { enabled = true },
-    dashboard = { enabled = true },
-    indent = {
-      enabled = true,
-      animate = {
-        enabled = false,
-      },
-      scope = {
-        enabled = false,
-      },
-      chunk = {
-        -- when enabled, scopes will be rendered as chunks, except for the
-        -- top-level scope which will be rendered as a scope.
-        enabled = false,
-        -- only show chunk scopes in the current window
-        only_current = false,
-        priority = 200,
-        hl = "SnacksIndentChunk", ---@type string|string[] hl group for chunk scopes
-        char = {
-          corner_top = "╭",
-          corner_bottom = "╰",
-          horizontal = "─",
-          vertical = "│",
-          arrow = ">",
+  keys = {
+    -- 小写键由 FFF 负责，保留配置文件及 Git 文件入口。
+    { "<leader>ff", false },
+    { "<leader>fc", false },
+    { "<leader>fg", false },
+    { "<leader>fC", LazyVim.pick.config_files(), desc = "Find Config File" },
+    { "<leader>fG", function() Snacks.picker.git_files() end, desc = "Find Git Files" },
+    -- gd 是 Diffview 的快捷键前缀。
+    { "<leader>gd", false },
+    { "<leader>gdh", function() Snacks.picker.git_diff() end, desc = "Git Diff (hunks)" },
+  },
+  opts = function(_, opts)
+    for _, item in ipairs(opts.dashboard.preset.keys) do
+      if item.key == "p" and item.desc == "Projects" then
+        item.key = "P"
+      end
+    end
+    return vim.tbl_deep_extend("force", opts, {
+      dashboard = { enabled = true },
+      explorer = { enabled = false },
+      picker = {
+        enabled = true,
+        sources = {
+          projects = {
+            patterns = {
+              ".git", "_darcs", ".hg", ".bzr", ".svn", "package.json", "Makefile",
+              "CMakeLists.txt", "CMakePresets.json", "pyproject.toml",
+            },
+          },
         },
       },
-    },
-    -- input = { enabled = true },
-    notifier = {
-      enabled = true,
-      level = vim.log.levels.WARN,
-      timeout = 3000,
-      style = "compact",
-    },
-    quickfile = { enabled = true },
-    words = { enabled = true },
-    animate = { enabled = false },
-    scroll = { enabled = false },
-    -- scope = { enabled = false },
-    -- statuscolumn = { enabled = false },
-    -- notify = { enabled = false },
-  },
+      indent = {
+        enabled = true,
+        animate = { enabled = false },
+        scope = { enabled = false },
+        chunk = { enabled = false },
+      },
+      notifier = { enabled = true, level = vim.log.levels.WARN, timeout = 3000, style = "compact" },
+      bigfile = { enabled = true },
+      quickfile = { enabled = true },
+      words = { enabled = true },
+      animate = { enabled = false },
+      scroll = { enabled = false },
+    })
+  end,
 }

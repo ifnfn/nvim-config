@@ -23,17 +23,6 @@ return {
     end
   },
   {
-    "ibhagwan/fzf-lua",
-    keys = {
-      -- 小写键交给 FFF，保留原来的配置文件和 Git 文件搜索。
-      { "<leader>ff", false },
-      { "<leader>fc", false },
-      { "<leader>fg", false },
-      { "<leader>fC", LazyVim.pick.config_files(), desc = "Find Config File" },
-      { "<leader>fG", "<cmd>FzfLua git_files<cr>", desc = "Find Git Files" },
-    },
-  },
-  {
     "hiphish/rainbow-delimiters.nvim",
     event = "LazyFile",
   },

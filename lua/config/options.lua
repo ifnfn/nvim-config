@@ -8,7 +8,8 @@ local g = vim.g
 opt.spell = false
 
 
-g.lazyvim_picker = "fzf"
+g.lazyvim_picker = "snacks"
+g.lazyvim_explorer = "neo-tree"
 g.lazyvim_python_lsp = "basedpyright"
 
 -- Global Settings --
@@ -50,7 +51,7 @@ opt.smartcase = false
 
 -- 行号--
 opt.number = true
-opt.relativenumber = true
+opt.relativenumber = false
 
 -- SSH 下仅显式复制走 OSC52，普通 p 不向终端请求读取剪贴板。
 if vim.env.SSH_CONNECTION or vim.env.SSH_TTY then

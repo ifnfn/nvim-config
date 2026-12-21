@@ -6,7 +6,7 @@
 
 > Leader 键 = `<Space>`。下表只列**自定义/插件**键位，LazyVim 默认键位见 [官方文档](https://www.lazyvim.org/keymaps)。
 
-### 🔍 文件查找 / 搜索（fff.nvim + fzf-lua）
+### 🔍 文件查找 / 搜索（FFF + Snacks Picker）
 
 | 键 | 作用 |
 | --- | --- |
@@ -14,10 +14,10 @@
 | `<leader>fg` | 实时 grep（plain / regex / fuzzy / definition_only，`<S-Tab>` 切换） |
 | `<leader>fz` | 模糊 grep |
 | `<leader>fc` | 搜索当前光标下的单词 |
-| `<leader>fC` | 搜索 Neovim 配置文件（FzfLua） |
-| `<leader>fG` | 搜索 Git 文件（FzfLua） |
-| `\\` | 跳转列表（FzfLua jumps） |
-| `<leader>ba` | Buffer 列表（FzfLua buffers） |
+| `<leader>fC` | 搜索 Neovim 配置文件（Snacks Picker） |
+| `<leader>fG` | 搜索 Git 文件（Snacks Picker） |
+| `\\` | 跳转列表（Snacks Picker） |
+| `<leader>ba` | Buffer 列表（Snacks Picker） |
 
 ### 🪟 Buffer / 窗口
 
@@ -66,7 +66,7 @@
 | `R` | o/x | Treesitter Search |
 | `<C-s>` | c (命令行) | Toggle Flash 搜索 |
 
-### 🔬 LSP / 诊断（原生诊断 + FzfLua）
+### 🔬 LSP / 诊断（原生诊断 + Snacks Picker）
 
 | 键 | 作用 |
 | --- | --- |
@@ -104,10 +104,11 @@
 | `<leader>,` | 切换 buffer |
 | `<leader>/` | 项目内 grep（live） |
 | `<leader>:` | 命令历史 |
-| `<leader>e` | 文件树（neo-tree，root 目录） |
-| `<leader>E` | 文件树（cwd） |
+| `<leader>e` | Neo-tree 文件树（项目根目录） |
+| `<leader>E` | Neo-tree 文件树（当前目录） |
+| `<leader>be` / `<leader>ge` | Neo-tree Buffer 树 / Git 状态树 |
 | `<leader>fr` | 最近打开的文件 |
-| `<leader>fp` | 选择项目 |
+| `<leader>fp` / 启动页 `P` | Snacks Projects：切换目录并尝试恢复会话，无会话时打开文件选择器 |
 
 #### 搜索（`<leader>s*`）
 
@@ -149,15 +150,19 @@
 | `<leader>cr` | rename |
 | `<leader>cd` | 光标处诊断 |
 | `<leader>cL` | 运行 CodeLens（LSP 支持时，可视模式仍可用 `<leader>cc`） |
-| `<leader>cs` | 文档符号 |
+| `<leader>ss` | 文档符号 |
 | `]d` / `[d` | 下/上 一个诊断 |
 
 #### Git（`<leader>g*`）
 
 | 键 | 作用 |
 | --- | --- |
-| `<leader>gg` | LazyGit（root 目录） |
+| `<leader>gg` | LazyGit（项目根目录） |
 | `<leader>gG` | LazyGit（cwd） |
+| `<leader>gs` | Snacks Git 状态 |
+| `<leader>gdh` | Snacks Git 差异块 |
+| `<leader>gdo` / `<leader>gdc` | 打开 / 关闭 Diffview |
+| `<leader>gdf` / `<leader>gdr` | 当前文件 / 仓库历史 |
 | `<leader>gb` | git blame line |
 | `]h` / `[h` | 下/上 一个 hunk |
 | `<leader>ghs` | stage hunk |
@@ -220,26 +225,6 @@ basedpyright + ruff(format/lint),装好后:
 
 > 这套是 cmake-tools.nvim 提供的命令，没绑默认键位。常用的话可以再加映射。
 
-## 截图 / 演示
-
-> TODO：放几张实际使用的截图。
-
-```text
-┌─────────────────────────────────────────────────┐
-│  [neo-tree]  │  main.py            │ [Claude]  │
-│  └─ src/     │  ─────────────────  │           │
-│  └─ tests/   │  def fetch():       │ > 帮我加  │
-│              │      pass           │   错误处  │
-│              │                     │   理      │
-└─────────────────────────────────────────────────┘
-```
-
-预期添加内容:
-- [ ] 启动画面（dashboard）
-- [ ] fff.nvim 文件查找
-- [ ] Claude Code 协作 diff
-- [ ] minuet ghost text 补全
-
 ## 配置一览
 
 ### 主要插件
@@ -248,14 +233,14 @@ basedpyright + ruff(format/lint),装好后:
 | --- | --- |
 | 框架 | [LazyVim](https://github.com/LazyVim/LazyVim) |
 | 主题 | [vscode.nvim](https://github.com/Mofiqul/vscode.nvim) |
-| 文件树 | [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) |
-| 文件查找 | [fff.nvim](https://github.com/dmtrKovalenko/fff.nvim) + [fzf-lua](https://github.com/ibhagwan/fzf-lua) |
+| 文件树 / 项目 | [Neo-tree](https://github.com/nvim-neo-tree/neo-tree.nvim) / [Snacks Projects](https://github.com/folke/snacks.nvim) |
+| 文件查找 | [fff.nvim](https://github.com/dmtrKovalenko/fff.nvim) + Snacks Picker |
 | 跳转 | [flash.nvim](https://github.com/folke/flash.nvim) |
 | LSP | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) + 原生诊断 |
 | Python LSP | basedpyright |
 | 终端 | Snacks Terminal |
 | 补全 | [blink.cmp](https://github.com/saghen/blink.cmp) + [minuet-ai](https://github.com/milanglacier/minuet-ai.nvim) |
-| Git | [vim-fugitive](https://github.com/tpope/vim-fugitive) + gitsigns |
+| Git | LazyGit + Gitsigns + Diffview + Snacks Picker |
 | 剪贴板 | 系统剪贴板 + Neovim 原生 OSC52 |
 | 通知 | Snacks Notifier + [noice.nvim](https://github.com/folke/noice.nvim) |
 
