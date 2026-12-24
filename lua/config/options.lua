@@ -4,6 +4,11 @@
 local opt = vim.opt
 local g = vim.g
 
+-- 当前机器没有安装 pynvim，Neovim 每次打开 Python 文件时会逐个探测
+-- Python 解释器。禁用未使用的 Python provider，避免这段启动开销。
+-- 这不影响 basedpyright、Treesitter、blink.cmp 或运行 Python 程序。
+g.loaded_python3_provider = 0
+
 opt.spell = false
 
 g.lazyvim_picker = "snacks"

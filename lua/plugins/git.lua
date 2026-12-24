@@ -1,5 +1,23 @@
 return {
   {
+    "lewis6991/gitsigns.nvim",
+    opts = function(_, opts)
+      if vim.fn.has("mac") ~= 1 then
+        return
+      end
+      -- 避免退出时同步停止 .git 目录监听；从外部 Git 工具返回后刷新。
+      opts.watch_gitdir = { enable = false }
+      vim.api.nvim_create_autocmd({ "FocusGained", "TermClose" }, {
+        group = vim.api.nvim_create_augroup("GitSignsRefreshOnReturn", { clear = true }),
+        callback = function()
+          if vim.v.exiting == vim.NIL then
+            require("gitsigns").refresh()
+          end
+        end,
+      })
+    end,
+  },
+  {
     "sindrets/diffview.nvim",
     cmd = { "DiffviewOpen", "DiffviewFileHistory", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles" },
     keys = {

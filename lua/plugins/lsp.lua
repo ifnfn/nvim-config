@@ -18,6 +18,10 @@ return {
         },
         clangd = {},
         basedpyright = {
+          -- macOS 上退出时停止项目和 Python 库的递归监听可能阻塞数秒。
+          capabilities = vim.fn.has("mac") == 1 and {
+            workspace = { didChangeWatchedFiles = { dynamicRegistration = false } },
+          } or nil,
           settings = {
             basedpyright = {
               analysis = {
