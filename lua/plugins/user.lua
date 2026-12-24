@@ -9,6 +9,7 @@ return {
         "lua",
         "cmake",
         "yaml",
+        "javascript",
         "json",
       }))
     end,

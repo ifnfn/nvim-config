@@ -4,11 +4,12 @@
     "lazyvim.plugins.extras.lang.cmake",
     "lazyvim.plugins.extras.lang.json",
     "lazyvim.plugins.extras.lang.python",
+    "lazyvim.plugins.extras.lang.typescript",
     "lazyvim.plugins.extras.lang.yaml"
   ],
   "install_version": 7,
   "news": {
-    "NEWS.md": "11866"
+    "NEWS.md": "12201"
   },
   "version": 8
 }

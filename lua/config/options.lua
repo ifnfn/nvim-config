@@ -2,15 +2,16 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
 local opt = vim.opt
-local b = vim.b
 local g = vim.g
 
 opt.spell = false
 
-
 g.lazyvim_picker = "snacks"
 g.lazyvim_explorer = "neo-tree"
 g.lazyvim_python_lsp = "basedpyright"
+-- :connect 自动确认安装 Nvim 和同步远端 nvim-remote 配置。
+-- 设为 false 可恢复原生确认。
+g.remote_ssh_auto_confirm = true
 
 -- Global Settings --
 -- 高亮光标行
@@ -21,7 +22,7 @@ opt.autoread = true
 
 -- 显示文件名在终端标题
 opt.title = true
--- 不懂的配置，
+-- 不生成交换文件和备份文件
 opt.swapfile = false
 opt.backup = false
 
@@ -33,16 +34,16 @@ opt.undofile = true
 opt.undodir = vim.fn.expand('$HOME/.local/share/nvim/undo')
 -- 加载启用时，当前目录的.vimrc or .exrc
 opt.exrc = true
--- 禁用自动换行
+-- 开启软换行
 opt.wrap = true
 -- 自动补全不自动选中
 opt.completeopt = "menu,menuone,noselect,noinsert"
 -- 搜索时高亮
 opt.hlsearch = true
 
--- 搜索时忽略大小写
+-- 搜索词包含大写字母时区分大小写
 opt.ignorecase = true
-opt.smartcase = false
+opt.smartcase = true
 
 --配置搜索时自动完成选项
 -- opt.completeopt = { "menuone", "noselect" }
@@ -67,10 +68,8 @@ end
 -- mouse --
 opt.mouse = "a"
 
--- Global Settings --
---  g.mapleader = " "
-g.autoformat = false -- globally
-b.autoformat = false -- buffer-local
+-- 默认关闭自动格式化，保留 LazyVim 的全局及 buffer 级开关
+g.autoformat = false
 
 -- color --
 opt.termguicolors = true
